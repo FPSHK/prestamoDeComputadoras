@@ -1,4 +1,4 @@
-"""Las tres clases representan exactamente las tres tablas del proyecto."""
+"""T3 · Modelos. Tres clases = exactamente las tres tablas de sql/equipos.sql."""
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase
 
@@ -11,6 +11,7 @@ db = SQLAlchemy(model_class=Base)
 
 
 class Persona(db.Model):
+    """Quien solicita la computadora (no inicia sesión)."""
     __tablename__ = "personas"
     id = db.Column(db.Integer, primary_key=True)
     nombre = db.Column(db.String(80), nullable=False)
@@ -18,6 +19,7 @@ class Persona(db.Model):
 
 
 class Recurso(db.Model):
+    """Una computadora. 'categoria' guarda el tipo (Windows, Linux...)."""
     __tablename__ = "recursos"
     id = db.Column(db.Integer, primary_key=True)
     nombre = db.Column(db.String(80), nullable=False, unique=True)
@@ -25,6 +27,7 @@ class Recurso(db.Model):
 
 
 class Reserva(db.Model):
+    """Un bloque de 60 min. Las dos restricciones UNIQUE evitan la doble reserva."""
     __tablename__ = "reservas"
     id = db.Column(db.Integer, primary_key=True)
     persona_id = db.Column(db.Integer, db.ForeignKey("personas.id"), nullable=False)
