@@ -1,4 +1,7 @@
 """Pruebas aisladas. SQLite en memoria NO reemplaza la prueba final en MySQL/MariaDB."""
+
+import validaciones 
+
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -13,7 +16,7 @@ from models import Persona, Recurso, Reserva, db
 
 @pytest.fixture()
 def client(monkeypatch):
-    monkeypatch.setattr(modulo, "ahora", lambda: datetime(2030, 4, 1, 10, 30))
+    monkeypatch.setattr(validaciones, "ahora", lambda: datetime(2030, 4, 1, 10, 30))
     aplicacion = modulo.create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite://"})
     with aplicacion.app_context():
         @event.listens_for(db.engine, "connect")
