@@ -3,7 +3,7 @@
 Proyecto, motor y versión: Préstamo de computadoras (variante "equipos") — MariaDB 10.11.14 (igual o posterior a la recomendada en la guía, MariaDB 10.11+)
 Python y dependencias: Python 3.13, `requirements.txt` del repo (Flask 3.1.2, Flask-SQLAlchemy 3.1.1, SQLAlchemy 2.0.44, PyMySQL 1.1.2)
 Fecha, navegador y tamaño de pantalla: 2026-12-08 — Chromium (vía Playwright); se probó a ancho de escritorio normal y a 360px (P10)
-Responsables: Jadriel Centeno
+Responsables: Jadriel Centeno y Janiel Valentín
 
 | ID | Datos o acciones | Esperado | Observado | Pasó o pendiente | Evidencia | Responsable |
 |---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@ Prueba repetida y resultado: se repitió la carga de la página con el navegador
 
 ## Instalación por otro integrante
 
-Quién la hizo: <!-- completar: pendiente que Janiel siga 02-INSTALACION.md con una base MariaDB/MySQL nueva en su propia computadora -->
-Base nueva utilizada: <!-- completar -->
-Pasos del README que debieron corregirse: <!-- completar -->
-Resultado del recorrido completo: <!-- completar -->
+Quién la hizo: Janiel Valentín, siguiendo 02-INSTALACION.md en su propia computadora (Windows, XAMPP).
+Base nueva utilizada: MariaDB 10.4.32 de XAMPP, base fullstack_equipos creada con sql/equipos.sql.
+Pasos del README que debieron corregirse: el README no explica cómo crear el usuario fullstack_app que usa .env.example (hubo que ejecutar CREATE USER y GRANT SELECT, INSERT, DELETE sobre fullstack_equipos), y en XAMPP el comando mysql no está en el PATH (se usó C:\xampp\mysql\bin\mysql.exe).
+Resultado del recorrido completo: la aplicación arrancó con flask run, se vieron las computadoras, y se registró una persona, se creó una reserva y se canceló, sin errores.
